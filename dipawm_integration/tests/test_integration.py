@@ -162,8 +162,7 @@ def test_spaces_and_action_rescaling(wrapped) -> None:
 
 @pytest.mark.parametrize(
     ("cause", "terminated", "truncated"),
-    [("is_collision", True, False), ("out_of_lane", True, False),
-     ("destination_reached", True, False), ("time_exceeded", False, True)],
+    [("is_collision", True, False), ("out_of_lane", True, False), ("destination_reached", True, False), ("time_exceeded", False, True)],
 )
 def test_terminal_vs_truncation(wrapped, cause, terminated, truncated) -> None:
     env, stub = wrapped

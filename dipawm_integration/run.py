@@ -153,9 +153,7 @@ def build_config(stage_name: str, task: str, pairs: list[str]) -> RunConfig:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False
-    )
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     parser.add_argument("stage", choices=STAGES)
     parser.add_argument("--task", required=True, help="CarDreamer task, e.g. dipawm_right_turn_simple")
     parser.add_argument("--set", dest="overrides", action="append", default=[], metavar="FIELD=VALUE")
@@ -169,9 +167,7 @@ def main(argv: list[str] | None = None) -> None:
 
     if not stage.needs_env(config):
         if cardreamer_args:
-            parser.error(
-                f"{args.stage} runs offline with these settings, so it does not accept: {' '.join(cardreamer_args)}"
-            )
+            parser.error(f"{args.stage} runs offline with these settings, so it does not accept: {' '.join(cardreamer_args)}")
         stage.run(config)
         return
 

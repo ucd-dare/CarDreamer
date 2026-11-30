@@ -26,8 +26,14 @@ from .features import VECTOR_KEY
 TERMINATING = ("is_collision", "out_of_lane", "destination_reached")
 TIME_LIMIT = "time_exceeded"
 INFO_SCALARS = (
-    "episode_timesteps", "speed_norm", "wpt_dis", "num_completed",
-    "r_waypoints", "r_speed", "r_collision", "r_out_of_lane",
+    "episode_timesteps",
+    "speed_norm",
+    "wpt_dis",
+    "num_completed",
+    "r_waypoints",
+    "r_speed",
+    "r_collision",
+    "r_out_of_lane",
 )
 
 
