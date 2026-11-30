@@ -10,6 +10,9 @@ from .toolkit import EnvMonitorOpenCV, Observer, WorldManager
 
 
 class CarlaBaseEnv(gym.Env):
+    # Magnitude of acceleration that maps to a fully pressed throttle or brake
+    FULL_PEDAL_ACC = 3.0
+
     def __init__(self, config):
         self._config = config
 
@@ -116,13 +119,27 @@ class CarlaBaseEnv(gym.Env):
             steer = action[1]
         # Convert acceleration to throttle and brake
         if acc > 0:
-            throttle = np.clip(acc / 3, 0, 1)
+            throttle = np.clip(acc / self.FULL_PEDAL_ACC, 0, 1)
             brake = 0
         else:
             throttle = 0
-            brake = np.clip(-acc / 3, 0, 1)
+            brake = np.clip(-acc / self.FULL_PEDAL_ACC, 0, 1)
 
         return carla.VehicleControl(throttle=float(throttle), steer=float(-steer), brake=float(brake))
+
+    def get_action_from_control(self, control):
+        """
+        Inverse of ``get_vehicle_control`` for continuous actions: the ``[acc, steer]`` action that
+        reproduces ``control``. Used to record the actions of an external controller.
+
+        :raises ValueError: if the action space is discrete or cannot express ``control``.
+        """
+        if self._config.action.discrete:
+            raise ValueError("get_action_from_control requires a continuous action space.")
+        if (control.throttle > 0 and control.brake > 0) or control.hand_brake or control.reverse:
+            raise ValueError(f"No [acc, steer] action reproduces {control}.")
+        acc = control.throttle if control.throttle > 0 else -control.brake
+        return np.array([acc * self.FULL_PEDAL_ACC, -control.steer], dtype=np.float32)
 
     def _is_terminal(self):
         terminal_conds = self.get_terminal_conditions()

@@ -77,7 +77,8 @@ class LocalPlanner:
         self._stop_waypoint_creation = False
 
         # Base parameters
-        self._dt = 1.0 / 20.0
+        # Read before the PID dictionaries below, which embed it
+        self._dt = opt_dict.get("dt", 1.0 / 20.0) if opt_dict else 1.0 / 20.0
         self._target_speed = 20.0  # Km/h
         self._sampling_radius = 2.0
         self._args_lateral_dict = {"K_P": 1.95, "K_I": 0.05, "K_D": 0.2, "dt": self._dt}
@@ -97,8 +98,6 @@ class LocalPlanner:
 
         # Overload parameters
         if opt_dict:
-            if "dt" in opt_dict:
-                self._dt = opt_dict["dt"]
             if "target_speed" in opt_dict:
                 self._target_speed = opt_dict["target_speed"]
             if "sampling_radius" in opt_dict:

@@ -1,0 +1,3 @@
+[submodule "DiPAWM"]
+	path = DiPAWM
+	url = https://github.com/15adhami/DiPAWM.git
