@@ -160,8 +160,9 @@ class CarlaBaseEnv(gym.Env):
         self._time_step += 1
 
         env_state = self.get_state()
-        is_terminal, terminal_conds = self._is_terminal()
+        # The terminal check and the reward read self.obs (collision), so it is updated first.
         self.obs, obs_info = self._observer.get_observation(env_state)
+        is_terminal, terminal_conds = self._is_terminal()
         reward, reward_info = self.reward()
 
         info = {

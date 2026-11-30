@@ -25,6 +25,53 @@ env:
         fov: 120.0
         sensor_tick: 0.1
 
+    # Three cameras at one point whose 90-degree views meet edge to edge (270 degrees in total).
+    # Positive yaw turns right. sensor_tick 0.0 gives one image per simulator tick.
+    camera_left:
+      handler: camera
+      blueprint: sensor.camera.rgb
+      key: camera_left
+      shape: [256, 256, 3]
+      transform:
+        x: 1.5
+        z: 2.0
+        yaw: -90.0
+      attributes:
+        image_size_x: 256
+        image_size_y: 256
+        fov: 90.0
+        sensor_tick: 0.0
+
+    camera_front:
+      handler: camera
+      blueprint: sensor.camera.rgb
+      key: camera_front
+      shape: [256, 256, 3]
+      transform:
+        x: 1.5
+        z: 2.0
+        yaw: 0.0
+      attributes:
+        image_size_x: 256
+        image_size_y: 256
+        fov: 90.0
+        sensor_tick: 0.0
+
+    camera_right:
+      handler: camera
+      blueprint: sensor.camera.rgb
+      key: camera_right
+      shape: [256, 256, 3]
+      transform:
+        x: 1.5
+        z: 2.0
+        yaw: 90.0
+      attributes:
+        image_size_x: 256
+        image_size_y: 256
+        fov: 90.0
+        sensor_tick: 0.0
+
     # LiDAR sensor
     lidar:
       handler: lidar

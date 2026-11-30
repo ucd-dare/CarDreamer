@@ -18,7 +18,10 @@ class SensorHandler(BaseHandler):
         super().__init__(world, config)
         blueprint = self._world.get_blueprint(config.blueprint)
         if "transform" in config:
-            self._transform = carla.Transform(carla.Location(**config.transform))
+            # Pose relative to the ego vehicle: x, y, z in meters and pitch, yaw, roll in degrees.
+            offsets = dict(config.transform)
+            rotation = {name: offsets.pop(name) for name in ("pitch", "yaw", "roll") if name in offsets}
+            self._transform = carla.Transform(carla.Location(**offsets), carla.Rotation(**rotation))
         else:
             self._transform = carla.Transform()
         if "attributes" in config:

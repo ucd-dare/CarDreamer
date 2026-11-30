@@ -3,5 +3,6 @@
 * ``task`` — a vector-observation CarDreamer task (needs carla and gym 0.12.5).
 * ``env`` — the gymnasium env DiPA-WM trains on, wrapping that task.
 * ``features`` — numpy-only observation construction.
-* ``train_stage1`` — Stage 1 training entry point.
+* ``run`` — entry point for every training stage and evaluation.
+* ``collect_offline`` — offline dataset collection with CARLA's autopilot.
 """
